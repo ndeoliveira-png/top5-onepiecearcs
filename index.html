@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 5 One Piece Arcs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Top 5 One Piece Arcs</h1>
+        <p class="subtitle">The Ultimate List</p>
+    </header>
+
+    <main class="panorama-container">
+        
+        <div class="arc-slice" data-sound="audio/gear2.mp3" data-link="enies-lobby.html">
+            <div class="slice-bg" style="background-image: url('https://static.wikia.nocookie.net/onepiece/images/a/ad/Enies_Lobby_Infobox.png/revision/latest?cb=20220506032308');"></div>
+            
+            <div class="fx-layer steam-fx">
+                <div class="steam-puff puff-1"></div>
+                <div class="steam-puff puff-2"></div>
+                <div class="steam-puff puff-3"></div>
+            </div>
+
+            <span class="rank">01</span>
+            <div class="slice-content">
+                <h2>Enies Lobby</h2>
+                <p class="quote">"I Want To Live"</p>
+            </div>
+        </div>
+
+        <div class="arc-slice" data-sound="audio/slash.mp3" data-link="wano.html">
+            <div class="slice-bg" style="background-image: url('https://m.media-amazon.com/images/S/pv-target-images/30533455da4ff4838ea347da1b2e63c463137e687bb02173ddcf39bc1d36a64b._BR-6_AC_SX720_FMjpg_.jpg');"></div>
+            
+            <div class="fx-layer sakura-fx">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+            </div>
+
+            <span class="rank">02</span>
+            <div class="slice-content">
+                <h2>Wano</h2>
+                <p class="quote">The Land of Samurai</p>
+            </div>
+        </div>
+
+        <div class="arc-slice" data-sound="audio/mamama.mp3" data-link="whole-cake.html">
+            <div class="slice-bg" style="background-image: url('https://static.wikia.nocookie.net/onepiece/images/1/1f/Big_Mom_Eats_Sweet_City.png/revision/latest?cb=20170514045412');"></div>
+            
+            <div class="fx-layer soul-fx">
+                <div class="soul-aura"></div>
+            </div>
+
+            <span class="rank">03</span>
+            <div class="slice-content">
+                <h2>Whole Cake Island</h2>
+                <p class="quote">Big Mom's Territory</p>
+            </div>
+        </div>
+
+        <div class="arc-slice" data-sound="audio/war.mp3" data-link="marineford.html">
+            <div class="slice-bg" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT05CY-gH5EgfBFu_uOEzK-AbCwIX-KBZgbyzmDL5unSEVmjSDwfQ3WKce_&s=10');"></div>
+            
+            <div class="fx-layer quake-fx">
+                <div class="quake-shatter"></div>
+                <div class="shockwave"></div>
+            </div>
+
+            <span class="rank">04</span>
+            <div class="slice-content">
+                <h2>Marineford</h2>
+                <p class="quote">The Great War</p>
+            </div>
+        </div>
+
+        <div class="arc-slice" data-sound="audio/lightning.mp3" data-link="skypiea.html">
+            <div class="slice-bg" style="background-image: url('https://wallpapers.com/images/hd/skypiea-993-x-1241-wallpaper-rnie327opm4abq46.jpg');"></div>
+            
+            <div class="fx-layer lightning-fx">
+                <div class="bolt bolt-1"></div>
+                <div class="bolt bolt-2"></div>
+            </div>
+
+            <span class="rank">05</span>
+            <div class="slice-content">
+                <h2>Skypiea</h2>
+                <p class="quote">The City of Gold</p>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="info-section">
+        <div class="glass-pill">Grand Line Log</div>
+        <h2>Why These Arcs?</h2>
+        <p>
+            These five arcs are top-tier because they perfectly showcase the absolute best elements of One Piece: unmatched emotional depth, legendary power-ups, massive world-shaking stakes, and the pure joy of adventure. From the heartbreaking character arcs and intense crew loyalty in Enies Lobby and Whole Cake Island, to the grand-scale, multi-year narrative payoffs and breathtaking animation of Wano Country, each saga feels like a monumental milestone. Marineford completely upends the global status quo by showing us the terrifying peak of power in a desperate, rapid-fire war, while Skypiea captures the romantic, nostalgic essence of what it truly means to be a pirate chasing impossible dreams against all odds. Together, they represent the perfect balance of intimate, character-driven storytelling and epic, world-building lore, making them unforgettable masterpieces that define the very peak of shonen anime history.
+        </p>
+    </section>
+
+    <script>
+        let currentAudio = null;
+
+        document.querySelectorAll('.arc-slice').forEach(slice => {
+            // Sound Effects on Hover
+            slice.addEventListener('mouseenter', () => {
+                const soundPath = slice.getAttribute('data-sound');
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                }
+                currentAudio = new Audio(soundPath);
+                currentAudio.volume = 0.25;
+                currentAudio.play().catch(() => {});
+            });
+
+            slice.addEventListener('mouseleave', () => {
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                }
+            });
+
+            // Click Event to redirect to another page
+            slice.addEventListener('click', () => {
+                const destination = slice.getAttribute('data-link');
+                if (destination) {
+                    window.location.href = destination;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
